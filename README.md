@@ -345,6 +345,3 @@ python run_servers.py
 # Terminal 2 : interface
 streamlit run app.py
 
-## Technologies
-
-Python · LangChain · LangGraph · MCP Python SDK (`FastMCP`) · `langchain-mcp-adapters` · Ollama · Streamlit
