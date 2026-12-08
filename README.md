@@ -344,49 +344,6 @@ python run_servers.py
 
 # Terminal 2 : interface
 streamlit run app.py
-```
-
-Assurez-vous qu'Ollama tourne en arrière-plan.
-
----
-
-## 14. Dépannage
-
-| Problème | Cause probable | Solution |
-|---|---|---|
-| `Missing credentials ... OPENAI_API_KEY` | Le code utilise `ChatOpenAI` au lieu de `ChatOllama` | Utiliser `ChatOllama` (voir `agent.py`) |
-| `model not found` | Nom de modèle incorrect | Copier le nom exact depuis `ollama list` |
-| `does not support tools` | Modèle sans *tool calling* | Choisir un modèle avec la capability `tools` |
-| `Connection refused` (ports 3333-3337) | Serveurs MCP non lancés | `python run_servers.py` |
-| `Connection refused` (port 11434) | Ollama non démarré | Lancer l'application Ollama ou `ollama serve` |
-| L'agent n'appelle pas la météo / la devise | Modèle trop petit ou prompt trop vague | Renforcer le prompt, ou utiliser un modèle plus grand |
-| Total introuvable (exercice 3) | Le LLM n'a pas écrit la ligne `TOTAL:` | La boucle redemande le format ; essayer un modèle plus grand |
-| Réponse très lente | Modèle local sur CPU | Modèle plus léger, ou réduire `max_iter` |
-
----
-
-## 15. Différences avec l'énoncé du lab
-
-L'énoncé utilise des imports qui ne correspondent plus aux bibliothèques actuelles. Voici les équivalents utilisés ici :
-
-| Énoncé | Ce dépôt |
-|---|---|
-| `from mcp.server.fastapi import MCPServer` | `from mcp.server.fastmcp import FastMCP` |
-| `langchain_community.tools.mcp.MCPToolkit` | `langchain_mcp_adapters.client.MultiServerMCPClient` |
-| `langchain.agents.create_react_agent` | `langgraph.prebuilt.create_react_agent` |
-| `ChatOpenAI(model="gpt-4o-mini")` | `ChatOllama(model="qwen3.5:2b")` (LLM local) |
-| Un seul serveur d'exemple | Les 5 serveurs MCP obligatoires du tableau 1 |
-
----
-
-## 16. Extensions possibles
-
-- **Mémoire** : conserver l'historique et les préférences de l'utilisateur entre deux requêtes.
-- **Docker** : conteneuriser chaque serveur MCP (`docker compose`).
-- **Architecture planificateur → exécuteur → critique** : séparer les rôles en agents distincts.
-- **Vraies APIs** : remplacer les données simulées par des services réels (météo, taux de change).
-
----
 
 ## Technologies
 
