@@ -24,9 +24,6 @@ Ce dépôt est la réalisation du lab *« Building an Agentic Travel Planning As
 11. [Exercices](#11-exercices)
 12. [Questions de discussion](#12-questions-de-discussion)
 13. [Lancer le projet](#13-lancer-le-projet)
-14. [Dépannage](#14-dépannage)
-15. [Différences avec l'énoncé du lab](#15-différences-avec-lénoncé-du-lab)
-16. [Extensions possibles](#16-extensions-possibles)
 
 ---
 
